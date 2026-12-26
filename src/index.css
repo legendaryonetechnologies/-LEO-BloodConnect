@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-burgundy-50: #fbf2f4;
+  --color-burgundy-100: #f6e1e6;
+  --color-burgundy-200: #eec4ce;
+  --color-burgundy-300: #e098aa;
+  --color-burgundy-400: #cc617d;
+  --color-burgundy-500: #b33859;
+  --color-burgundy-600: #8f2240;
+  --color-burgundy-700: #7a1c33;
+  --color-burgundy-800: #611427;
+  --color-burgundy-900: #4e1221;
+  --color-burgundy-950: #2f0912;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  .font-mono-id {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+  }
+}
+
+/* Custom print stylesheet for DEMO traceability summaries & reports */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-watermark {
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-32deg);
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(122, 28, 51, 0.07);
+    pointer-events: none;
+    z-index: 9999;
+    white-space: nowrap;
+  }
+}
+
+.print-only {
+  display: none;
+}
